@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:#ffe66d;
+    font-family:Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    flex-direction:column;
+}
+
+/* Confetti */
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    background:red;
+    top:-10px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+/* Text */
+h1{
+    color:#ff4081;
+    font-size:50px;
+    animation:pop 1s ease;
+    text-shadow:2px 2px white;
+}
+
+p{
+    font-size:24px;
+    color:#444;
+}
+
+/* Cake */
+.cake{
+    position:relative;
+    width:200px;
+    height:180px;
+    margin-top:20px;
+}
+
+.layer{
+    position:absolute;
+    width:200px;
+    height:60px;
+    background:#ffb347;
+    border-radius:10px;
+    border:4px solid #fff;
+}
+
+.layer1{bottom:0;}
+.layer2{
+    width:160px;
+    left:20px;
+    bottom:60px;
+}
+.layer3{
+    width:120px;
+    left:40px;
+    bottom:120px;
+}
+
+.candle{
+    position:absolute;
+    width:12px;
+    height:40px;
+    background:white;
+    top:-35px;
+    left:94px;
+}
+
+.flame{
+    position:absolute;
+    width:15px;
+    height:15px;
+    background:orange;
+    border-radius:50%;
+    top:-15px;
+    left:-2px;
+    animation:flicker 0.5s infinite alternate;
+}
+
+@keyframes flicker{
+    from{transform:scale(1);}
+    to{transform:scale(1.2);}
+}
+
+@keyframes pop{
+    from{
+        transform:scale(0);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎉 Happy Birthday 🎉</h1>
+<p>أتمنى لك أيام مليئة بالسعادة 💛</p>
+
+<div class="cake">
+    <div class="layer layer1"></div>
+    <div class="layer layer2"></div>
+    <div class="layer layer3"></div>
+
+    <div class="candle">
+        <div class="flame"></div>
+    </div>
+</div>
+
+<script>
+for(let i=0;i<150;i++){
+    let confetti=document.createElement("div");
+    confetti.classList.add("confetti");
+
+    confetti.style.left=Math.random()*100+"vw";
+    confetti.style.backgroundColor=
+        `hsl(${Math.random()*360},100%,50%)`;
+
+    confetti.style.animationDuration=
+        (Math.random()*3+2)+"s";
+
+    confetti.style.opacity=Math.random();
+
+    document.body.appendChild(confetti);
+}
+</script>
+
+</body>
+</html>
